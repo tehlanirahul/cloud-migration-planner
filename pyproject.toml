@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-migration-planner"
+version = "0.1.0"
+description = "Turn a server inventory CSV into a 6Rs-classified AWS migration wave plan"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rahul Tehlani" }]
+keywords = ["aws", "migration", "cloud", "6rs", "planning"]
+
+[project.scripts]
+cloud-migration-planner = "cloud_migration_planner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
