@@ -1,0 +1,11 @@
+hostname,os,vcpus,ram_gb,disk_gb,application,criticality,dependencies
+db-orders-01,Ubuntu 22.04,8,64,2000,PostgreSQL database,critical,
+app-orders-01,Ubuntu 22.04,4,16,200,Order management API,critical,db-orders-01
+web-storefront-01,Ubuntu 22.04,2,8,100,Storefront web tier,high,app-orders-01
+mail-01,Windows Server 2019,4,16,500,Exchange email server,medium,
+crm-01,Windows Server 2016,4,16,300,CRM,medium,
+legacy-reports-01,Windows Server 2012,2,8,400,Legacy reporting archive,low,
+sap-app-01,RHEL 8,16,128,1000,SAP application server,critical,sap-db-01
+sap-db-01,RHEL 8,16,256,4000,SAP HANA database,critical,
+batch-01,Ubuntu 20.04,8,32,500,Nightly batch jobs,medium,db-orders-01
+file-share-01,Windows Server 2019,2,8,2000,Department file share,low,
